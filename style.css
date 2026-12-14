@@ -1,0 +1,13 @@
+:root{--bg:#cfe9e4;--ink:#4a2c3f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b2340;--ink:#ffe3ea;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2b2340;--ink:#ffe3ea;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Courier New",monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;text-align:center}
+button{background:none;border:0;padding:0;cursor:pointer;width:min(88vw,62vh,420px)}
+button:focus-visible{outline:3px dashed var(--ink)}
+canvas{width:100%;image-rendering:pixelated;display:block;animation:naik 1.4s steps(2) infinite}
+@keyframes naik{50%{transform:translateY(-6px)}}
+p{margin:0;font-weight:bold;padding:0 16px}
+.h{position:fixed;font-size:28px;color:#e83e66;pointer-events:none;animation:terbang 1.6s ease-out forwards}
+@keyframes terbang{to{transform:translateY(-220px);opacity:0}}
+@media (prefers-reduced-motion:reduce){canvas,.h{animation:none}.h{display:none}}
